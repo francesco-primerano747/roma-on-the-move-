@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roma on the Move | Guida ai Trasporti Pubblici</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚇</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8b0000;
+            --primary-dark: #5a0000;
+            --metro-a: #ff6600;
+            --metro-b: #0066cc;
+            --metro-c: #009933;
+            --bg: #eef2f6;
+            --text: #1e293b;
+            --muted: #475569;
+            --card: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #ffffff;
+            padding: 3.5rem 1.5rem 2.5rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .lang-switch {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            background: #ffffff;
+            color: var(--primary);
+            border: 2px solid #ffffff;
+            padding: 0.5rem 1.1rem;
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: all 0.25s ease;
+        }
+
+        .lang-switch:hover {
+            background: var(--primary-dark);
+            color: #ffffff;
+            transform: scale(1.06);
+        }
+
+        .brand-header {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .site-logo {
+            width: 68px;
+            height: 68px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.35));
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            opacity: 0.92;
+            max-width: 680px;
+            margin: 0.6rem auto 1.5rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+        }
+
+        nav a:hover {
+            background: #ffffff;
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            background-color: var(--card);
+            margin-bottom: 2.5rem;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            border-top: 6px solid var(--primary);
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+        }
+
+        h3.sub-heading {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 2rem 0 0.8rem;
+        }
+
+        p {
+            margin-bottom: 1.1rem;
+            font-size: 1.03rem;
+        }
+
+        .image-box {
+            margin: 1.6rem 0;
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .image-box img {
+            max-width: 100%;
+            max-height: 460px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .image-caption {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 0.7rem;
+            font-weight: 500;
+        }
+
+        .image-source {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        .metro-line-card {
+            border-left: 6px solid #cbd5e1;
+            background: #f8fafc;
+            padding: 1.4rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .line-a-border { border-left-color: var(--metro-a); }
+        .line-b-border { border-left-color: var(--metro-b); }
+        .line-c-border { border-left-color: var(--metro-c); }
+
+        .badge {
+            display: inline-block;
+            color: #ffffff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .badge-a { background-color: var(--metro-a); }
+        .badge-b { background-color: var(--metro-b); }
+        .badge-c { background-color: var(--metro-c); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--primary);
+            padding: 1.6rem;
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            margin-bottom: 0.6rem;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin: 1.8rem 0;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #fff5f5, #ffe4e6);
+            padding: 1.3rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #fecdd3;
+        }
+
+        .stat-number {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--primary);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:hover td {
+            background-color: #fff5f5;
+        }
+
+        .simulator-box {
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-left: 6px solid var(--primary);
+            border-radius: 14px;
+            padding: 1.8rem;
+            margin: 1.5rem 0 2rem;
+        }
+
+        .section-route-box {
+            margin: 1rem 0 0;
+        }
+
+        .sim-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+
+        .sim-field label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .sim-field select,
+        .sim-field input {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: #ffffff;
+            color: var(--text);
+        }
+
+        .sim-field select:focus,
+        .sim-field input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            align-items: center;
+        }
+
+        .sim-btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sim-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .swap-icon-btn {
+            background: #ffffff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1.25rem;
+            font-weight: 800;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .swap-icon-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .sim-result {
+            margin-top: 1.2rem;
+            background: #ffffff;
+            border: 1px solid #fecdd3;
+            border-radius: 12px;
+            padding: 1.2rem;
+        }
+
+        .sim-ticket-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .sim-meta {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 0.35rem;
+        }
+
+        .maps-widget-shell {
+            margin-top: 1.2rem;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        .maps-widget-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 0.85rem 1.15rem;
+            background: #f1f5f9;
+            border-bottom: 1px solid #cbd5e1;
+            font-size: 0.92rem;
+        }
+
+        .maps-route-pill {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .transit-panel {
+            padding: 1rem 1.15rem;
+            background: linear-gradient(180deg, #fffafa 0%, #f8fafc 100%);
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .transit-panel-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+
+        .transit-leg-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-left: 6px solid var(--primary);
+            border-radius: 12px;
+            padding: 0.85rem 1.05rem;
+            margin-top: 0.6rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .transit-leg-card:first-of-type {
+            margin-top: 0;
+        }
+
+        .transit-leg-card:hover {
+            transform: translateX(3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .transit-leg-card.selected {
+            border-width: 2px;
+            border-left-width: 8px;
+            background: #fffdfd;
+            box-shadow: 0 6px 16px rgba(139, 0, 0, 0.08);
+        }
+
+        .transit-leg-card.map-highlight {
+            background: linear-gradient(135deg, #ffffff 0%, #fff5f5 100%);
+            border-color: #fecdd3;
+            border-left-color: var(--primary);
+            cursor: default;
+        }
+
+        .line-badge {
+            display: inline-block;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        .badge-ma { background: var(--metro-a); }
+        .badge-mb { background: var(--metro-b); }
+        .badge-mc { background: var(--metro-c); }
+        .badge-bus { background: #0f766e; }
+        .badge-tram { background: #7c3aed; }
+        .badge-info { background: var(--primary); }
+
+        .map-frame-wrap {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            background: #e2e8f0;
+        }
+
+        .maps-widget-iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: #e2e8f0;
+        }
+
+        .map-topleft-mask {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 248px;
+            height: 104px;
+            border-radius: 10px;
+            background: rgba(248, 250, 252, 0.94);
+            backdrop-filter: blur(4px);
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+            padding: 0.6rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .map-mask-line {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.45;
+        }
+
+        .map-mask-sub {
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-top: 0.25rem;
+        }
+
+        .maps-widget-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0.85rem 1.15rem;
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .more-options-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 0.65rem 1.35rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(139, 0, 0, 0.25);
+            transition: all 0.22s ease;
+        }
+
+        .more-options-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(139, 0, 0, 0.35);
+            filter: brightness(1.06);
+        }
+
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 1.6rem;
+            right: 1.6rem;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: #ffffff;
+            border: 3px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 7px 20px rgba(139, 0, 0, 0.35);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: all 0.25s ease;
+            z-index: 999;
+        }
+
+        .scroll-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-top-btn svg {
+            width: 26px;
+            height: 26px;
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 3.4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.2rem 1.5rem;
+            background-color: #0f172a;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .lang-switch { position: static; margin-bottom: 1rem; display: inline-block; }
+            section { padding: 1.5rem; }
+            th, td { padding: 0.7rem; font-size: 0.9rem; }
+            .map-frame-wrap { height: 420px; }
+            .map-topleft-mask { width: 205px; height: 92px; padding: 0.5rem 0.6rem; }
+            .more-options-btn { width: 100%; justify-content: center; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="top">
+        <button type="button" class="lang-switch" id="langBtn" onclick="toggleLanguage()">🌐 Switch to English</button>
+        <div class="brand-header">
+            <svg class="site-logo" viewBox="0 0 100 100" role="img" aria-label="Logo Roma on the Move">
+                <rect x="6" y="6" width="88" height="88" rx="26" fill="#ffffff"/>
+                <rect x="12" y="12" width="76" height="76" rx="21" fill="none" stroke="#8b0000" stroke-width="4"/>
+                <rect x="20" y="75" width="19" height="6" rx="3" fill="#ff6600"/>
+                <rect x="41" y="75" width="18" height="6" rx="3" fill="#0066cc"/>
+                <rect x="61" y="75" width="19" height="6" rx="3" fill="#009933"/>
+                <text x="45" y="61" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="33" fill="#8b0000" letter-spacing="-1.5">RM</text>
+                <path d="M 67 21 H 79 V 33" fill="none" stroke="#8b0000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="79" y1="21" x2="66" y2="34" stroke="#8b0000" stroke-width="4.2" stroke-linecap="round"/>
+            </svg>
+            <h1 data-it="Roma on the Move" data-en="Roma on the Move">Roma on the Move</h1>
+        </div>
+        <p data-it="La guida pratica e completa ai trasporti pubblici di Roma per chi visita la Città Eterna"
+           data-en="The practical and complete guide to Rome's public transport for visitors to the Eternal City">
+           La guida pratica e completa ai trasporti pubblici di Roma per chi visita la Città Eterna
+        </p>
+        <nav>
+            <a href="#metro" data-it="🚇 Le Linee della Metro" data-en="🚇 Metro Lines">🚇 Le Linee della Metro</a>
+            <a href="#nodi" data-it="🔄 I Nodi di Scambio" data-en="🔄 Interchange Hubs">🔄 I Nodi di Scambio</a>
+            <a href="#consigli" data-it="💡 Consigli per Viaggiare a Roma" data-en="💡 Tips for Traveling in Rome">💡 Consigli per Viaggiare a Roma</a>
+            <a href="#percorsi" data-it="🗺️ Percorsi, Metro e Mezzi Pubblici" data-en="🗺️ Routes, Metro & Public Transit">🗺️ Percorsi, Metro e Mezzi Pubblici</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- SEZIONE 1: LE LINEE DELLA METRO -->
+        <section id="metro">
+            <h2 data-it="🚇 Le Linee della Metro" data-en="🚇 Metro Lines">🚇 Le Linee della Metro</h2>
+            <p data-it="La rete metropolitana di Roma è composta da 3 linee principali (A, B/B1 e C) ed è il mezzo più veloce per evitare il traffico cittadino. Le corse sono attive tutti i giorni dalle <strong>05:30 alle 23:30</strong>, mentre il venerdì e il sabato il servizio è prolungato fino alle <strong>01:30 di notte</strong>."
+               data-en="Rome's underground network consists of 3 main lines (A, B/B1, and C) and is the fastest way to avoid city traffic. Trains run daily from <strong>05:30 AM to 11:30 PM</strong>, while on Fridays and Saturdays service is extended until <strong>01:30 AM</strong>.">
+               La rete metropolitana di Roma è composta da 3 linee principali (A, B/B1 e C) ed è il mezzo più veloce per evitare il traffico cittadino. Le corse sono attive tutti i giorni dalle <strong>05:30 alle 23:30</strong>, mentre il venerdì e il sabato il servizio è prolungato fino alle <strong>01:30 di notte</strong>.
+            </p>
+
+            <div class="image-box">
+                <img src="img/mappa-ferrovie-e-metro-di-roma.jpg" alt="Mappa completa della metropolitana e ferrovie urbane di Roma">
+                <div class="image-caption" data-it="Mappa completa delle linee metropolitane (A, B, B1, C) e delle ferrovie urbane di Roma."
+                     data-en="Complete map of Rome's metro lines (A, B, B1, C) and urban railways.">
+                     Mappa completa delle linee metropolitane (A, B, B1, C) e delle ferrovie urbane di Roma.
+                </div>
+                <div class="image-source" data-it="Fonte immagine: ATAC Roma" data-en="Image source: ATAC Roma">Fonte immagine: ATAC Roma</div>
+            </div>
+
+            <div class="metro-line-card line-a-border">
+                <span class="badge badge-a" data-it="Linea A (Arancione) — Battistini ↔ Anagnina" data-en="Line A (Orange) — Battistini ↔ Anagnina">Linea A (Arancione) — Battistini ↔ Anagnina</span>
+                <p data-it="È la linea più utilizzata dai turisti perché attraversa il cuore storico da nord-ovest a sud-est. Fermate principali: <strong>Ottaviano</strong> (Musei Vaticani e Basilica di San Pietro), <strong>Flaminio</strong> (Piazza del Popolo), <strong>Spagna</strong> (Piazza di Spagna) e <strong>Barberini</strong> (a pochi passi dalla Fontana di Trevi)."
+                   data-en="This is the most popular line for tourists as it crosses the historic center from northwest to southeast. Key stops: <strong>Ottaviano</strong> (Vatican Museums & St. Peter's Basilica), <strong>Flaminio</strong> (Piazza del Popolo), <strong>Spagna</strong> (Spanish Steps), and <strong>Barberini</strong> (steps away from the Trevi Fountain).">
+                   È la linea più utilizzata dai turisti perché attraversa il cuore storico da nord-ovest a sud-est. Fermate principali: <strong>Ottaviano</strong> (Musei Vaticani e Basilica di San Pietro), <strong>Flaminio</strong> (Piazza del Popolo), <strong>Spagna</strong> (Piazza di Spagna) e <strong>Barberini</strong> (a pochi passi dalla Fontana di Trevi).
+                </p>
+            </div>
+
+            <div class="metro-line-card line-b-border">
+                <span class="badge badge-b" data-it="Linea B / B1 (Blu) — Laurentina ↔ Rebibbia / Jonio" data-en="Line B / B1 (Blue) — Laurentina ↔ Rebibbia / Jonio">Linea B / B1 (Blu) — Laurentina ↔ Rebibbia / Jonio</span>
+                <p data-it="Collega il quadrante sud con quello nord-est, dividendosi in due rami dopo Bologna (B verso Rebibbia, B1 verso Jonio). Le tappe imperdibili sono <strong>Colosseo</strong> (con uscita diretta davanti all'Anfiteatro Flavio e ai Fori Imperiali), <strong>Circo Massimo</strong> e <strong>Piramide</strong>."
+                   data-en="Connects the southern quadrant with the northeast, splitting into two branches after Bologna (B to Rebibbia, B1 to Jonio). Must-see stops include <strong>Colosseo</strong> (exiting right in front of the Colosseum and Imperial Forums), <strong>Circo Massimo</strong>, and <strong>Piramide</strong>.">
+                   Collega il quadrante sud con quello nord-est, dividendosi in due rami dopo Bologna (B verso Rebibbia, B1 verso Jonio). Le tappe imperdibili sono <strong>Colosseo</strong> (con uscita diretta davanti all'Anfiteatro Flavio e ai Fori Imperiali), <strong>Circo Massimo</strong> e <strong>Piramide</strong>.
+                </p>
+            </div>
+
+            <div class="metro-line-card line-c-border">
+                <span class="badge badge-c" data-it="Linea C (Verde) — Colosseo ↔ Monte Compatri/Pantano" data-en="Line C (Green) — Colosseo ↔ Monte Compatri/Pantano">Linea C (Verde) — Colosseo ↔ Monte Compatri/Pantano</span>
+                <p data-it="È la linea più recente e tecnologica, completamente automatizzata (senza conducente a bordo) e dotata di porte di banchina trasparenti. Le stazioni centrali come <strong>San Giovanni</strong> e <strong>Colosseo</strong> ospitano reperti archeologici lungo i percorsi."
+                   data-en="The newest and most technological line, fully automated (driverless) with glass platform screen doors. Central stations like <strong>San Giovanni</strong> and <strong>Colosseo</strong> feature archaeological artifacts along the station paths.">
+                   È la linea più recente e tecnologica, completamente automatizzata (senza conducente a bordo) e dotata di porte di banchina trasparenti. Le stazioni centrali come <strong>San Giovanni</strong> e <strong>Colosseo</strong> ospitano reperti archeologici lungo i percorsi.
+                </p>
+            </div>
+
+            <div class="grid">
+                <div class="image-box" style="margin:0;">
+                    <img src="img/fontana-di-trevi.jpg" alt="Fontana di Trevi vicina alla fermata Barberini">
+                    <div class="image-caption" data-it="Fontana di Trevi — Raggiungibile dalla fermata Barberini (Linea A)." data-en="Trevi Fountain — Reachable from Barberini station (Line A).">Fontana di Trevi — Raggiungibile dalla fermata Barberini (Linea A).</div>
+                    <div class="image-source" data-it="Fonte immagine: RomaTurismo.info" data-en="Image source: RomaTurismo.info">Fonte immagine: RomaTurismo.info</div>
+                </div>
+                <div class="image-box" style="margin:0;">
+                    <img src="img/uscita-metro-colosseo.jpg" alt="Colosseo raggiungibile con la Linea B e la Linea C">
+                    <div class="image-caption" data-it="Il Colosseo — Uscita diretta dalla stazione Colosseo (Linea B / C)." data-en="The Colosseum — Direct exit from Colosseo station (Line B / C).">Il Colosseo — Uscita diretta dalla stazione Colosseo (Linea B / C).</div>
+                    <div class="image-source" data-it="Fonte immagine: We Build Value" data-en="Image source: We Build Value">Fonte immagine: We Build Value</div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">07:30 - 09:30</span>
+                    <span data-it="Ora di punta mattutina" data-en="Morning rush hour">Ora di punta mattutina</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">17:00 - 19:30</span>
+                    <span data-it="Ora di punta serale feriale" data-en="Weekday evening rush hour">Ora di punta serale feriale</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">~1,1 Milioni</span>
+                    <span data-it="Passeggeri medi giornalieri" data-en="Average daily passengers">Passeggeri medi giornalieri</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 2: I NODI DI SCAMBIO -->
+        <section id="nodi">
+            <h2 data-it="🔄 I Nodi di Scambio" data-en="🔄 Interchange Hubs">🔄 I Nodi di Scambio</h2>
+            <p data-it="Conoscere i principali snodi ti permette di passare facilmente dalla metropolitana ai treni regionali, ai tram e ai bus:"
+               data-en="Knowing the main interchanges makes it easy to switch between the metro, regional trains, trams, and buses:">
+               Conoscere i principali snodi ti permette di passare facilmente dalla metropolitana ai treni regionali, ai tram e ai bus:
+            </p>
+
+            <div class="image-box">
+                <img src="img/stazione-roma-termini.jpg" alt="Stazione di Roma Termini">
+                <div class="image-caption" data-it="Stazione Roma Termini: il principale hub ferroviario e metropolitano della Capitale." data-en="Roma Termini Station: the main railway and underground hub of the Capital.">Stazione Roma Termini: il principale hub ferroviario e metropolitano della Capitale.</div>
+                <div class="image-source" data-it="Fonte immagine: Rai Cultura" data-en="Image source: Rai Cultura">Fonte immagine: Rai Cultura</div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3 data-it="1. Stazione Termini (Metro A + B)" data-en="1. Termini Station (Metro A + B)">1. Stazione Termini (Metro A + B)</h3>
+                    <p data-it="Unico scambio diretto tra <strong>Linea A e Linea B</strong>, oltre a treni regionali, alta velocità, <em>Leonardo Express</em> e numerosi capolinea di superficie."
+                       data-en="The only direct transfer between <strong>Line A and Line B</strong>, plus regional trains, high-speed rail, <em>Leonardo Express</em>, and many surface termini.">
+                       Unico scambio diretto tra <strong>Linea A e Linea B</strong>, oltre a treni regionali, alta velocità, <em>Leonardo Express</em> e numerosi capolinea di superficie.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 data-it="2. San Giovanni & Colosseo (Metro C)" data-en="2. San Giovanni & Colosseo (Metro C)">2. San Giovanni & Colosseo (Metro C)</h3>
+                    <p data-it="<strong>San Giovanni</strong> collega Metro A e Metro C; <strong>Colosseo</strong> collega Metro B e Metro C nel cuore monumentale della città."
+                       data-en="<strong>San Giovanni</strong> links Metro A and Metro C; <strong>Colosseo</strong> links Metro B and Metro C in the historic core.">
+                       <strong>San Giovanni</strong> collega Metro A e Metro C; <strong>Colosseo</strong> collega Metro B e Metro C nel cuore monumentale della città.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 data-it="3. Roma Tiburtina (Metro B + Treni)" data-en="3. Roma Tiburtina (Metro B + Trains)">3. Roma Tiburtina (Metro B + Trains)</h3>
+                    <p data-it="Secondo polo ferroviario della città, collegato alla <strong>Linea B</strong> e alla ferrovia regionale FL1."
+                       data-en="Rome's second-largest railway hub, connected to <strong>Line B</strong> and the FL1 regional line.">
+                       Secondo polo ferroviario della città, collegato alla <strong>Linea B</strong> e alla ferrovia regionale FL1.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 data-it="4. Piramide / Ostiense / Porta S. Paolo" data-en="4. Piramide / Ostiense / Porta S. Paolo">4. Piramide / Ostiense / Porta S. Paolo</h3>
+                    <p data-it="Interscambio tra <strong>Metro B</strong>, treni regionali a Roma Ostiense e ferrovia Metromare verso Ostia Antica."
+                       data-en="Interchange between <strong>Metro B</strong>, regional trains at Roma Ostiense, and the Metromare line to Ostia Antica.">
+                       Interscambio tra <strong>Metro B</strong>, treni regionali a Roma Ostiense e ferrovia Metromare verso Ostia Antica.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 data-it="5. Flaminio (Metro A + Roma-Viterbo)" data-en="5. Flaminio (Metro A + Roma-Viterbo)">5. Flaminio (Metro A + Roma-Viterbo)</h3>
+                    <p data-it="Accanto a Piazza del Popolo, collega la <strong>Metro A</strong> con la ferrovia urbana Roma-Viterbo e le linee di superficie."
+                       data-en="Next to Piazza del Popolo, linking <strong>Metro A</strong> with the Roma-Viterbo urban railway and surface lines.">
+                       Accanto a Piazza del Popolo, collega la <strong>Metro A</strong> con la ferrovia urbana Roma-Viterbo e le linee di superficie.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 3: CONSIGLI PER VIAGGIARE A ROMA -->
+        <section id="consigli">
+            <h2 data-it="💡 Consigli per Viaggiare a Roma" data-en="💡 Tips for Traveling in Rome">💡 Consigli per Viaggiare a Roma</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th data-it="Tipo di Biglietto" data-en="Ticket Type">Tipo di Biglietto</th>
+                        <th data-it="Prezzo" data-en="Price">Prezzo</th>
+                        <th data-it="Durata e Utilizzo" data-en="Duration & Usage">Durata e Utilizzo</th>
+                        <th data-it="Quando conviene?" data-en="When is it best?">Quando conviene?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>BIT</strong></td>
+                        <td>1,50 €</td>
+                        <td data-it="100 minuti dalla validazione (1 corsa metro + bus/tram illimitati)." data-en="100 minutes from validation (1 metro ride + unlimited buses/trams).">100 minuti dalla validazione (1 corsa metro + bus/tram illimitati).</td>
+                        <td data-it="Per singoli spostamenti brevi." data-en="For single short trips.">Per singoli spostamenti brevi.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ROMA 24H</strong></td>
+                        <td>8,50 €</td>
+                        <td data-it="Viaggi illimitati per 24 ore dalla prima validazione." data-en="Unlimited rides for 24 hours from first validation.">Viaggi illimitati per 24 ore dalla prima validazione.</td>
+                        <td data-it="Se fai più di 5 corse in un giorno." data-en="If you take more than 5 rides in a day.">Se fai più di 5 corse in un giorno.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ROMA 48H / 72H</strong></td>
+                        <td>15,00 € / 22,00 €</td>
+                        <td data-it="Viaggi illimitati per 48 o 72 ore consecutive." data-en="Unlimited rides for 48 or 72 consecutive hours.">Viaggi illimitati per 48 o 72 ore consecutive.</td>
+                        <td data-it="Per soggiorni di 2 o 3 giorni." data-en="For 2- or 3-day stays.">Per soggiorni di 2 o 3 giorni.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CIS</strong></td>
+                        <td>29,00 €</td>
+                        <td data-it="Valido per 7 giorni solari consecutivi." data-en="Valid for 7 consecutive calendar days.">Valido per 7 giorni solari consecutivi.</td>
+                        <td data-it="Per soggiorni da 4 a 7 giorni." data-en="For stays from 4 to 7 days.">Per soggiorni da 4 a 7 giorni.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- SIMULATORE BIGLIETTI -->
+            <h3 class="sub-heading" data-it="🧮 Simulatore: Quale biglietto ti conviene?" data-en="🧮 Ticket Simulator: Which pass is best for you?">🧮 Simulatore: Quale biglietto ti conviene?</h3>
+            <div class="simulator-box">
+                <div class="sim-controls">
+                    <div class="sim-field">
+                        <label for="simDays" data-it="Giorni a Roma (1 - 30)" data-en="Days in Rome (1 - 30)">Giorni a Roma (1 - 30)</label>
+                        <input type="number" id="simDays" min="1" max="30" value="3" onchange="calculateBestTicket()">
+                    </div>
+                    <div class="sim-field">
+                        <label for="simUsage" data-it="Uso dei mezzi pubblici" data-en="Public transport usage">Uso dei mezzi pubblici</label>
+                        <select id="simUsage" onchange="calculateBestTicket()">
+                            <option value="low" data-it="Leggero (2 corse al giorno)" data-en="Light (2 rides per day)">Leggero (2 corse al giorno)</option>
+                            <option value="medium" selected data-it="Medio (4 corse al giorno)" data-en="Medium (4 rides per day)">Medio (4 corse al giorno)</option>
+                            <option value="high" data-it="Intenso (7 corse al giorno)" data-en="Heavy (7 rides per day)">Intenso (7 corse al giorno)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" class="sim-btn" onclick="calculateBestTicket()"
+                        data-it="Calcola biglietto consigliato" data-en="Calculate recommended ticket">
+                        Calcola biglietto consigliato
+                </button>
+                <div class="sim-result" id="simResult" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 4: PERCORSI, METRO E MEZZI PUBBLICI -->
+        <section id="percorsi">
+            <h2 data-it="🗺️ Percorsi, Metro e Mezzi Pubblici" data-en="🗺️ Routes, Metro & Public Transit">🗺️ Percorsi, Metro e Mezzi Pubblici</h2>
+            <p data-it="Scegli partenza, destinazione e modalità di spostamento per consultare le linee metropolitane e la mappa interattiva."
+               data-en="Choose origin, destination, and travel mode to check metro lines and the interactive map.">
+               Scegli partenza, destinazione e modalità di spostamento per consultare le linee metropolitane e la mappa interattiva.
+            </p>
+
+            <div class="simulator-box section-route-box">
+                <div class="sim-controls">
+                    <div class="sim-field">
+                        <label for="routeOrigin" data-it="Partenza" data-en="Origin">Partenza</label>
+                        <input type="text" id="routeOrigin" list="romePlacesList" value="Roma Termini">
+                    </div>
+
+                    <div class="sim-field">
+                        <label for="routeDest" data-it="Destinazione" data-en="Destination">Destinazione</label>
+                        <input type="text" id="routeDest" list="romePlacesList" value="Piazza Fiume">
+                    </div>
+
+                    <div class="sim-field">
+                        <label for="routeMode" data-it="Mezzo di trasporto" data-en="Travel mode">Mezzo di trasporto</label>
+                        <select id="routeMode" onchange="updateRouteView()">
+                            <option value="r" selected data-it="Mezzi pubblici (Metro, bus, tram)" data-en="Transit (Metro, bus, tram)">Mezzi pubblici (Metro, bus, tram)</option>
+                            <option value="w" data-it="A piedi" data-en="Walking">A piedi</option>
+                            <option value="d" data-it="In auto" data-en="Driving">In auto</option>
+                            <option value="b" data-it="In bicicletta" data-en="Bicycling">In bicicletta</option>
+                        </select>
+                    </div>
+                </div>
+
+                <datalist id="romePlacesList">
+                    <option value="Roma Termini">
+                    <option value="Piazza Fiume">
+                    <option value="Piazzale Clodio">
+                    <option value="Via Cipro">
+                    <option value="Piazza Bologna">
+                    <option value="Piazza di Spagna">
+                    <option value="Colosseo">
+                    <option value="Ottaviano / Musei Vaticani">
+                    <option value="Fontana di Trevi">
+                    <option value="Pantheon">
+                    <option value="Campo de' Fiori">
+                    <option value="Trastevere">
+                    <option value="Stazione Tiburtina">
+                    <option value="Piramide / Ostiense">
+                    <option value="Piazza del Popolo / Flaminio">
+                    <option value="San Giovanni">
+                    <option value="EUR Fermi">
+                </datalist>
+
+                <div class="action-row">
+                    <button type="button" class="sim-btn" id="searchRouteBtn" onclick="updateRouteView()"
+                            data-it="Cerca percorso" data-en="Search route">
+                            Cerca percorso
+                    </button>
+                    <button type="button" class="swap-icon-btn" onclick="swapPoints()"
+                            aria-label="Scambia partenza e arrivo" title="Scambia partenza e arrivo">
+                        ⇄
+                    </button>
+                </div>
+
+                <div class="maps-widget-shell">
+                    <div class="maps-widget-topbar">
+                        <span class="maps-route-pill" id="routeTitleBar">Roma Termini → Piazza Fiume</span>
+                        <span class="sim-meta" id="routeModeBar" style="margin:0;">Mezzi pubblici (Metro, bus, tram)</span>
+                    </div>
+
+                    <div class="transit-panel" id="transitOptionsPanel" aria-live="polite"></div>
+
+                    <div class="map-frame-wrap">
+                        <div class="map-topleft-mask" id="mapTopLeftMask" aria-hidden="true">
+                            <div class="map-mask-line" id="maskOriginText">○ Roma Termini</div>
+                            <div class="map-mask-line" id="maskDestText">📍 Piazza Fiume</div>
+                            <div class="map-mask-sub" id="maskSubText">Percorso visualizzato sulla mappa</div>
+                        </div>
+
+                        <iframe id="routeMapFrame"
+                                class="maps-widget-iframe"
+                                title="Mappa interattiva del percorso"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="https://www.google.com/maps?saddr=Roma%20Termini%2C%20Roma&daddr=Piazza%20Fiume%2C%20Roma&dirflg=r&output=embed">
+                        </iframe>
+                    </div>
+
+                    <div class="maps-widget-footer">
+                        <a id="fullMapLink" class="more-options-btn"
+                           href="https://www.google.com/maps/dir/?api=1&origin=Roma%20Termini%2C%20Roma&destination=Piazza%20Fiume%2C%20Roma&travelmode=transit"
+                           target="_blank" rel="noopener noreferrer"
+                           data-it="Altre opzioni ↗"
+                           data-en="More options ↗">
+                           Altre opzioni ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <button type="button" class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="Torna in cima">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5.5"/>
+            <polyline points="6.5 11 12 5.5 17.5 11"/>
+        </svg>
+    </button>
+
+    <footer>
+        <p data-it="&copy; 2026 Roma on the Move" data-en="&copy; 2026 Roma on the Move">&copy; 2026 Roma on the Move</p>
+    </footer>
+
+    <script>
+        let currentLang = 'it';
+        let currentLegs = [];
+        let selectedLegIndex = 0;
+
+        const MODE_INFO = {
+            r: { it: 'Mezzi pubblici (Metro, bus, tram)', en: 'Transit (Metro, bus, tram)', api: 'transit' },
+            w: { it: 'A piedi', en: 'Walking', api: 'walking' },
+            d: { it: 'In auto', en: 'Driving', api: 'driving' },
+            b: { it: 'In bicicletta', en: 'Bicycling', api: 'bicycling' }
+        };
+
+        const METRO_STATIONS = [
+            // Linea A
+            { name: 'Battistini', line: 'MA', order: 1, lat: 41.9063, lng: 12.4148 },
+            { name: 'Cornelia', line: 'MA', order: 2, lat: 41.9022, lng: 12.4256 },
+            { name: 'Baldo degli Ubaldi', line: 'MA', order: 3, lat: 41.8990, lng: 12.4328 },
+            { name: 'Valle Aurelia', line: 'MA', order: 4, lat: 41.9032, lng: 12.4418 },
+            { name: 'Cipro', line: 'MA', order: 5, lat: 41.9076, lng: 12.4475 },
+            { name: 'Ottaviano', line: 'MA', order: 6, lat: 41.9094, lng: 12.4583 },
+            { name: 'Lepanto', line: 'MA', order: 7, lat: 41.9114, lng: 12.4663 },
+            { name: 'Flaminio', line: 'MA', order: 8, lat: 41.9129, lng: 12.4763 },
+            { name: 'Spagna', line: 'MA', order: 9, lat: 41.9065, lng: 12.4836 },
+            { name: 'Barberini', line: 'MA', order: 10, lat: 41.9039, lng: 12.4888 },
+            { name: 'Repubblica', line: 'MA', order: 11, lat: 41.9022, lng: 12.4959 },
+            { name: 'Termini', line: 'MA', order: 12, lat: 41.9010, lng: 12.5008 },
+            { name: 'Vittorio Emanuele', line: 'MA', order: 13, lat: 41.8946, lng: 12.5044 },
+            { name: 'Manzoni', line: 'MA', order: 14, lat: 41.8904, lng: 12.5068 },
+            { name: 'San Giovanni', line: 'MA', order: 15, lat: 41.8858, lng: 12.5097 },
+            { name: 'Re di Roma', line: 'MA', order: 16, lat: 41.8819, lng: 12.5144 },
+            { name: 'Ponte Lungo', line: 'MA', order: 17, lat: 41.8780, lng: 12.5193 },
+            { name: 'Furio Camillo', line: 'MA', order: 18, lat: 41.8746, lng: 12.5233 },
+            { name: 'Colli Albani', line: 'MA', order: 19, lat: 41.8693, lng: 12.5300 },
+            { name: 'Arco di Travertino', line: 'MA', order: 20, lat: 41.8668, lng: 12.5351 },
+            { name: 'Porta Furba', line: 'MA', order: 21, lat: 41.8639, lng: 12.5480 },
+            { name: 'Numidio Quadrato', line: 'MA', order: 22, lat: 41.8617, lng: 12.5528 },
+            { name: 'Lucio Sestio', line: 'MA', order: 23, lat: 41.8600, lng: 12.5568 },
+            { name: 'Giulio Agricola', line: 'MA', order: 24, lat: 41.8565, lng: 12.5628 },
+            { name: 'Subaugusta', line: 'MA', order: 25, lat: 41.8538, lng: 12.5678 },
+            { name: 'Cinecittà', line: 'MA', order: 26, lat: 41.8492, lng: 12.5748 },
+            { name: 'Anagnina', line: 'MA', order: 27, lat: 41.8427, lng: 12.5858 },
+
+            // Linea B / B1
+            { name: 'Laurentina', line: 'MB', order: 1, lat: 41.8271, lng: 12.4811 },
+            { name: 'EUR Fermi', line: 'MB', order: 2, lat: 41.8289, lng: 12.4712 },
+            { name: 'EUR Palasport', line: 'MB', order: 3, lat: 41.8300, lng: 12.4667 },
+            { name: 'EUR Magliana', line: 'MB', order: 4, lat: 41.8396, lng: 12.4631 },
+            { name: 'Marconi', line: 'MB', order: 5, lat: 41.8492, lng: 12.4754 },
+            { name: 'Basilica San Paolo', line: 'MB', order: 6, lat: 41.8559, lng: 12.4783 },
+            { name: 'Garbatella', line: 'MB', order: 7, lat: 41.8665, lng: 12.4832 },
+            { name: 'Piramide', line: 'MB', order: 8, lat: 41.8756, lng: 12.4820 },
+            { name: 'Circo Massimo', line: 'MB', order: 9, lat: 41.8834, lng: 12.4883 },
+            { name: 'Colosseo', line: 'MB', order: 10, lat: 41.8914, lng: 12.4914 },
+            { name: 'Cavour', line: 'MB', order: 11, lat: 41.8950, lng: 12.4938 },
+            { name: 'Termini', line: 'MB', order: 12, lat: 41.9010, lng: 12.5008 },
+            { name: 'Castro Pretorio', line: 'MB', order: 13, lat: 41.9061, lng: 12.5056 },
+            { name: 'Policlinico', line: 'MB', order: 14, lat: 41.9089, lng: 12.5121 },
+            { name: 'Bologna', line: 'MB', order: 15, lat: 41.9134, lng: 12.5206 },
+            { name: 'Tiburtina', line: 'MB', order: 16, lat: 41.9104, lng: 12.5305 },
+            { name: 'Quintiliani', line: 'MB', order: 17, lat: 41.9154, lng: 12.5387 },
+            { name: 'Monti Tiburtini', line: 'MB', order: 18, lat: 41.9158, lng: 12.5480 },
+            { name: 'Pietralata', line: 'MB', order: 19, lat: 41.9147, lng: 12.5553 },
+            { name: 'Santa Maria del Soccorso', line: 'MB', order: 20, lat: 41.9154, lng: 12.5608 },
+            { name: 'Ponte Mammolo', line: 'MB', order: 21, lat: 41.9207, lng: 12.5653 },
+            { name: 'Rebibbia', line: 'MB', order: 22, lat: 41.9255, lng: 12.5731 },
+            { name: 'Sant\'Agnese / Annibaliano', line: 'MB', order: 16.2, lat: 41.9241, lng: 12.5159 },
+            { name: 'Libia', line: 'MB', order: 17.2, lat: 41.9332, lng: 12.5134 },
+            { name: 'Conca d\'Oro', line: 'MB', order: 18.2, lat: 41.9396, lng: 12.5276 },
+            { name: 'Jonio', line: 'MB', order: 19.2, lat: 41.9468, lng: 12.5275 },
+
+            // Linea C
+            { name: 'Colosseo', line: 'MC', order: 1, lat: 41.8914, lng: 12.4914 },
+            { name: 'San Giovanni', line: 'MC', order: 2, lat: 41.8858, lng: 12.5097 },
+            { name: 'Lodi', line: 'MC', order: 3, lat: 41.8867, lng: 12.5177 },
+            { name: 'Pigneto', line: 'MC', order: 4, lat: 41.8884, lng: 12.5278 },
+            { name: 'Malatesta', line: 'MC', order: 5, lat: 41.8877, lng: 12.5396 },
+            { name: 'Teano', line: 'MC', order: 6, lat: 41.8891, lng: 12.5515 },
+            { name: 'Gardenie', line: 'MC', order: 7, lat: 41.8863, lng: 12.5618 },
+            { name: 'Mirti', line: 'MC', order: 8, lat: 41.8810, lng: 12.5666 },
+            { name: 'Parco di Centocelle', line: 'MC', order: 9, lat: 41.8744, lng: 12.5681 },
+            { name: 'Alessandrino', line: 'MC', order: 10, lat: 41.8716, lng: 12.5784 },
+            { name: 'Torre Spaccata', line: 'MC', order: 11, lat: 41.8693, lng: 12.5877 },
+            { name: 'Torre Maura', line: 'MC', order: 12, lat: 41.8671, lng: 12.5964 },
+            { name: 'Giardinetti', line: 'MC', order: 13, lat: 41.8639, lng: 12.6098 },
+            { name: 'Torrenova', line: 'MC', order: 14, lat: 41.8631, lng: 12.6177 },
+            { name: 'Monte Compatri / Pantano', line: 'MC', order: 15, lat: 41.8655, lng: 12.7073 }
+        ];
+
+        const KNOWN_COORDS = {
+            'roma termini': { lat: 41.9010, lng: 12.5008 },
+            'termini': { lat: 41.9010, lng: 12.5008 },
+            'piazza fiume': { lat: 41.9114, lng: 12.4987 },
+            'fiume': { lat: 41.9114, lng: 12.4987 },
+            'piazzale clodio': { lat: 41.9195, lng: 12.4638 },
+            'p.le clodio': { lat: 41.9195, lng: 12.4638 },
+            'piazza mazzini': { lat: 41.9154, lng: 12.4676 },
+            'prati': { lat: 41.9094, lng: 12.4660 },
+            'via cipro': { lat: 41.9076, lng: 12.4475 },
+            'cipro': { lat: 41.9076, lng: 12.4475 },
+            'piazza bologna': { lat: 41.9134, lng: 12.5206 },
+            'bologna': { lat: 41.9134, lng: 12.5206 },
+            'piazza di spagna': { lat: 41.9057, lng: 12.4823 },
+            'spagna': { lat: 41.9057, lng: 12.4823 },
+            'repubblica': { lat: 41.9022, lng: 12.4959 },
+            'barberini': { lat: 41.9039, lng: 12.4888 },
+            'lepanto': { lat: 41.9114, lng: 12.4663 },
+            'ottaviano': { lat: 41.9094, lng: 12.4583 },
+            'colosseo': { lat: 41.8902, lng: 12.4922 },
+            'fontana di trevi': { lat: 41.9009, lng: 12.4833 },
+            'pantheon': { lat: 41.8986, lng: 12.4769 },
+            'campo de\' fiori': { lat: 41.8956, lng: 12.4722 },
+            'trastevere': { lat: 41.8895, lng: 12.4708 },
+            'ottaviano / musei vaticani': { lat: 41.9094, lng: 12.4583 },
+            'stazione tiburtina': { lat: 41.9104, lng: 12.5305 },
+            'piramide / ostiense': { lat: 41.8756, lng: 12.4820 },
+            'piazza del popolo / flaminio': { lat: 41.9109, lng: 12.4763 },
+            'san giovanni': { lat: 41.8858, lng: 12.5097 },
+            'eur fermi': { lat: 41.8289, lng: 12.4712 }
+        };
+
+        const VERIFIED_SURFACE_PAIRS = {
+            'roma termini|piazza fiume': [
+                {
+                    kind: 'bus',
+                    lineLabel: 'Bus 38 / 90',
+                    titleIt: 'Collegamento verso Piazza Fiume / Via Piave',
+                    titleEn: 'Service towards Piazza Fiume / Via Piave',
+                    detailIt: 'Linee attive sull\'asse Termini–Piazza Fiume (in alternativa a piedi o con Metro A fino a Repubblica + breve tratto).',
+                    detailEn: 'Lines operating along the Termini–Piazza Fiume corridor (or walk / Metro A to Repubblica + short walk).'
+                }
+            ],
+            'piazza fiume|roma termini': [
+                {
+                    kind: 'bus',
+                    lineLabel: 'Bus 360 / 92 / 90 / 38',
+                    titleIt: 'Collegamento da Piazza Fiume verso Termini',
+                    titleEn: 'Service from Piazza Fiume towards Termini',
+                    detailIt: 'Linee in transito nell\'area di Piazza Fiume / Via Salaria dirette verso Roma Termini.',
+                    detailEn: 'Lines operating near Piazza Fiume / Via Salaria towards Roma Termini.'
+                }
+            ]
+        };
+
+        const MAX_STATION_WALK_METERS = 900;
+
+        function haversineMeters(lat1, lng1, lat2, lng2) {
+            const R = 6371000;
+            const toRad = d => d * Math.PI / 180;
+            const dLat = toRad(lat2 - lat1);
+            const dLng = toRad(lng2 - lng1);
+            const a = Math.sin(dLat / 2) ** 2 +
+                      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+            return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        function formatDist(m) {
+            return m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`;
+        }
+
+        function normalizeKey(str) {
+            return (str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function resolveCoords(text) {
+            const key = normalizeKey(text);
+            if (KNOWN_COORDS[key]) return { ...KNOWN_COORDS[key], known: true };
+            const st = METRO_STATIONS.find(s => s.name.toLowerCase() === key || `metro ${s.name.toLowerCase()}` === key);
+            if (st) return { lat: st.lat, lng: st.lng, known: true };
+            return { lat: 41.9028, lng: 12.4964, known: false };
+        }
+
+        function nearestMetro(lat, lng) {
+            return METRO_STATIONS
+                .map(s => ({ ...s, dist: haversineMeters(lat, lng, s.lat, s.lng) }))
+                .sort((a, b) => a.dist - b.dist);
+        }
+
+        function getTerminus(line, oOrder, dOrder) {
+            if (line === 'MA') return dOrder < oOrder ? 'Battistini' : 'Anagnina';
+            if (line === 'MB') {
+                if (dOrder < oOrder) return 'Laurentina';
+                if (dOrder > 16 && Math.abs(dOrder - Math.round(dOrder)) > 0.05) return 'Jonio (B1)';
+                return 'Rebibbia / Jonio';
+            }
+            return dOrder < oOrder ? 'Colosseo' : 'Monte Compatri / Pantano';
+        }
+
+        function getLineName(line) {
+            if (line === 'MA') return currentLang === 'it' ? 'Metro A (Arancione)' : 'Metro A (Orange)';
+            if (line === 'MB') return currentLang === 'it' ? 'Metro B (Blu)' : 'Metro B (Blue)';
+            return currentLang === 'it' ? 'Metro C (Verde)' : 'Metro C (Green)';
+        }
+
+        function getColor(kind) {
+            if (kind === 'ma') return '#ff6600';
+            if (kind === 'mb') return '#0066cc';
+            if (kind === 'mc') return '#009933';
+            if (kind === 'bus') return '#0f766e';
+            if (kind === 'tram') return '#7c3aed';
+            return '#8b0000';
+        }
+
+        function getBadgeClass(kind) {
+            if (kind === 'ma') return 'badge-ma';
+            if (kind === 'mb') return 'badge-mb';
+            if (kind === 'mc') return 'badge-mc';
+            if (kind === 'bus') return 'badge-bus';
+            if (kind === 'tram') return 'badge-tram';
+            return 'badge-info';
+        }
+
+        function buildMetroLegs(originText, destText) {
+            const cO = resolveCoords(originText);
+            const cD = resolveCoords(destText);
+            if (!cO.known || !cD.known) {
+                return [];
+            }
+
+            const directDist = haversineMeters(cO.lat, cO.lng, cD.lat, cD.lng);
+            if (directDist <= 450) {
+                return [];
+            }
+
+            const nearO = nearestMetro(cO.lat, cO.lng).filter(s => s.dist <= MAX_STATION_WALK_METERS);
+            const nearD = nearestMetro(cD.lat, cD.lng).filter(s => s.dist <= MAX_STATION_WALK_METERS);
+
+            if (nearO.length === 0 || nearD.length === 0) {
+                return [];
+            }
+
+            const legs = [];
+            let directPair = null;
+            for (const stO of nearO.slice(0, 4)) {
+                const stD = nearD.slice(0, 4).find(s => s.line === stO.line && s.name !== stO.name);
+                if (stD) {
+                    directPair = { stO, stD };
+                    break;
+                }
+            }
+
+            if (directPair) {
+                const { stO, stD } = directPair;
+                const term = getTerminus(stO.line, stO.order, stD.order);
+                const lName = getLineName(stO.line);
+                const kind = stO.line.toLowerCase();
+                legs.push({
+                    kind,
+                    color: getColor(kind),
+                    badgeClass: getBadgeClass(kind),
+                    lineLabel: lName,
+                    titleIt: `Dir. ${term}: da ${stO.name} a ${stD.name}`,
+                    titleEn: `Towards ${term}: from ${stO.name} to ${stD.name}`,
+                    detailIt: `Fermata più vicina alla partenza: ${stO.name} (${formatDist(stO.dist)}) · all'arrivo: ${stD.name} (${formatDist(stD.dist)}).`,
+                    detailEn: `Nearest metro to origin: ${stO.name} (${formatDist(stO.dist)}) · to destination: ${stD.name} (${formatDist(stD.dist)}).`
+                });
+            } else {
+                const bestO = nearO[0];
+                const bestD = nearD[0];
+                if (bestO.name !== bestD.name) {
+                    let hub = 'Termini';
+                    if ((bestO.line === 'MA' && bestD.line === 'MC') || (bestO.line === 'MC' && bestD.line === 'MA')) hub = 'San Giovanni';
+                    else if ((bestO.line === 'MB' && bestD.line === 'MC') || (bestO.line === 'MC' && bestD.line === 'MB')) hub = 'Colosseo';
+
+                    const h1 = METRO_STATIONS.find(s => s.name === hub && s.line === bestO.line);
+                    const h2 = METRO_STATIONS.find(s => s.name === hub && s.line === bestD.line);
+                    if (h1 && h2) {
+                        const t1 = getTerminus(bestO.line, bestO.order, h1.order);
+                        const t2 = getTerminus(bestD.line, h2.order, bestD.order);
+                        const k1 = bestO.line.toLowerCase();
+                        const k2 = bestD.line.toLowerCase();
+
+                        legs.push({
+                            kind: k1,
+                            color: getColor(k1),
+                            badgeClass: getBadgeClass(k1),
+                            lineLabel: getLineName(bestO.line),
+                            titleIt: `Da ${bestO.name} dir. ${t1} → Cambio a ${hub}`,
+                            titleEn: `From ${bestO.name} towards ${t1} → Transfer at ${hub}`,
+                            detailIt: `Distanza a piedi fino a ${bestO.name}: ${formatDist(bestO.dist)}.`,
+                            detailEn: `Walk to ${bestO.name}: ${formatDist(bestO.dist)}.`
+                        });
+
+                        legs.push({
+                            kind: k2,
+                            color: getColor(k2),
+                            badgeClass: getBadgeClass(k2),
+                            lineLabel: getLineName(bestD.line),
+                            titleIt: `Da ${hub} dir. ${t2} → Scendi a ${bestD.name}`,
+                            titleEn: `From ${hub} towards ${t2} → Get off at ${bestD.name}`,
+                            detailIt: `Distanza finale da ${bestD.name} a ${destText}: ${formatDist(bestD.dist)}.`,
+                            detailEn: `Final walk from ${bestD.name} to ${destText}: ${formatDist(bestD.dist)}.`
+                        });
+                    }
+                }
+            }
+
+            return legs;
+        }
+
+        function buildLegsForRoute(originText, destText) {
+            const metroLegs = buildMetroLegs(originText, destText);
+            const pairKey = `${normalizeKey(originText)}|${normalizeKey(destText)}`;
+            const surfaceMatches = (VERIFIED_SURFACE_PAIRS[pairKey] || []).map(item => ({
+                ...item,
+                color: getColor(item.kind),
+                badgeClass: getBadgeClass(item.kind)
+            }));
+
+            const combined = [...metroLegs, ...surfaceMatches];
+            if (combined.length > 0) {
+                return combined;
+            }
+
+            const cO = resolveCoords(originText);
+            const cD = resolveCoords(destText);
+            const distNote = (cO.known && cD.known)
+                ? ` · ${formatDist(haversineMeters(cO.lat, cO.lng, cD.lat, cD.lng))} in linea d'aria`
+                : '';
+
+            return [
+                {
+                    kind: 'info',
+                    isMapCard: true,
+                    color: '#8b0000',
+                    badgeClass: 'badge-info',
+                    lineLabel: currentLang === 'it' ? '🧭 Percorso non registrato' : '🧭 Route not pre-saved',
+                    titleIt: `${originText} → ${destText}${distNote}`,
+                    titleEn: `${originText} → ${destText}${(cO.known && cD.known) ? ` · ${formatDist(haversineMeters(cO.lat, cO.lng, cD.lat, cD.lng))} straight-line` : ''}`,
+                    detailIt: 'Per questa destinazione clicca sul pulsante "Altre opzioni" in basso a destra, fuori dalla mappa, per aprire direttamente la pagina su Google Maps.',
+                    detailEn: 'For this destination, click the "More options" button at the bottom right, outside the map, to open the page directly on Google Maps.'
+                }
+            ];
+        }
+
+        function renderTransitPanel() {
+            const panel = document.getElementById('transitOptionsPanel');
+            const mode = document.getElementById('routeMode').value;
+
+            if (mode !== 'r') {
+                panel.style.display = 'none';
+                return;
+            }
+
+            panel.style.display = 'block';
+            if (selectedLegIndex >= currentLegs.length) selectedLegIndex = 0;
+
+            const heading = currentLang === 'it'
+                ? 'Metro e mezzi per la tratta'
+                : 'Metro & transit lines for this route';
+
+            const cards = currentLegs.map((leg, idx) => {
+                const active = idx === selectedLegIndex;
+                const extraClass = leg.isMapCard ? 'map-highlight' : (active ? 'selected' : '');
+                const borderStyle = leg.isMapCard ? '' : (active ? `border-color:${leg.color};` : '');
+                return `
+                    <div class="transit-leg-card ${extraClass}"
+                         style="${borderStyle}"
+                         role="button" tabindex="0" onclick="selectLeg(${idx})"
+                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectLeg(${idx});}">
+                        <span class="line-badge ${leg.badgeClass}">${leg.lineLabel}</span>
+                        <strong>${currentLang === 'it' ? leg.titleIt : leg.titleEn}</strong>
+                        <div class="sim-meta">${currentLang === 'it' ? leg.detailIt : leg.detailEn}</div>
+                    </div>
+                `;
+            }).join('');
+
+            panel.innerHTML = `<div class="transit-panel-title">${heading}</div>${cards}`;
+        }
+
+        function selectLeg(idx) {
+            selectedLegIndex = idx;
+            renderTransitPanel();
+        }
+
+        function normalizeQuery(raw) {
+            const clean = (raw || '').trim();
+            if (!clean) return 'Roma, Italia';
+            const low = clean.toLowerCase();
+            if (low.includes('roma') || low.includes('rome') || low.includes('italia')) return clean;
+            return `${clean}, Roma`;
+        }
+
+        function updateRouteView() {
+            const oRaw = document.getElementById('routeOrigin').value.trim() || 'Roma Termini';
+            const dRaw = document.getElementById('routeDest').value.trim() || 'Piazza Fiume';
+            const dirflg = document.getElementById('routeMode').value || 'r';
+
+            document.getElementById('routeTitleBar').textContent = `${oRaw} → ${dRaw}`;
+            document.getElementById('routeModeBar').textContent =
+                (MODE_INFO[dirflg] && MODE_INFO[dirflg][currentLang]) || MODE_INFO.r[currentLang];
+
+            document.getElementById('maskOriginText').textContent = `○ ${oRaw}`;
+            document.getElementById('maskDestText').textContent = `📍 ${dRaw}`;
+            document.getElementById('maskSubText').textContent =
+                currentLang === 'it' ? 'Percorso visualizzato sulla mappa' : 'Route displayed on map';
+
+            currentLegs = buildLegsForRoute(oRaw, dRaw);
+            selectedLegIndex = 0;
+            renderTransitPanel();
+
+            const saddr = normalizeQuery(oRaw);
+            const daddr = normalizeQuery(dRaw);
+
+            document.getElementById('routeMapFrame').src =
+                `https://www.google.com/maps?saddr=${encodeURIComponent(saddr)}&daddr=${encodeURIComponent(daddr)}&dirflg=${encodeURIComponent(dirflg)}&hl=${currentLang}&output=embed`;
+
+            const apiMode = (MODE_INFO[dirflg] && MODE_INFO[dirflg].api) || 'transit';
+            const params = new URLSearchParams({
+                api: '1',
+                origin: saddr,
+                destination: daddr,
+                travelmode: apiMode
+            });
+            document.getElementById('fullMapLink').href = `https://www.google.com/maps/dir/?${params.toString()}`;
+        }
+
+        function swapPoints() {
+            const oEl = document.getElementById('routeOrigin');
+            const dEl = document.getElementById('routeDest');
+            const tmp = oEl.value;
+            oEl.value = dEl.value;
+            dEl.value = tmp;
+            updateRouteView();
+        }
+
+        function calculateBestTicket() {
+            const daysInput = document.getElementById('simDays');
+            const usageSelect = document.getElementById('simUsage');
+            const out = document.getElementById('simResult');
+
+            let days = parseInt(daysInput.value, 10);
+            if (isNaN(days) || days < 1) { days = 1; daysInput.value = 1; }
+            if (days > 30) { days = 30; daysInput.value = 30; }
+
+            const perDay = { low: 2, medium: 4, high: 7 }[usageSelect.value] || 4;
+            const totalRides = days * perDay;
+            const bitTotal = +(totalRides * 1.5).toFixed(2);
+
+            let rec = '';
+            let cost = `${bitTotal.toFixed(2)} €`;
+            if (days === 1) {
+                rec = totalRides <= 5 ? 'BIT (1,50 € a corsa) / Tap & Go' : 'ROMA 24H (8,50 €)';
+                if (totalRides > 5) cost = '8,50 €';
+            } else if (days === 2) {
+                rec = bitTotal <= 15 ? 'BIT (1,50 € a corsa) / Tap & Go' : 'ROMA 48H (15,00 €)';
+                if (bitTotal > 15) cost = '15,00 €';
+            } else if (days === 3) {
+                rec = bitTotal <= 22 ? 'BIT (1,50 € a corsa) / Tap & Go' : 'ROMA 72H (22,00 €)';
+                if (bitTotal > 22) cost = '22,00 €';
+            } else if (days <= 7) {
+                rec = bitTotal <= 29 ? 'BIT / Pass giornalieri' : 'CIS Settimanale (29,00 €)';
+                if (bitTotal > 29) cost = '29,00 €';
+            } else {
+                rec = 'CIS (29,00 €) + integrazione o Mensile';
+            }
+
+            out.innerHTML = `
+                <div class="sim-ticket-badge">${currentLang === 'it' ? 'Consigliato' : 'Recommended'}: ${rec}</div>
+                <p style="margin-bottom:0;"><strong>${currentLang === 'it' ? 'Stima' : 'Estimate'}:</strong> ${cost} (${totalRides} ${currentLang === 'it' ? 'corse stimate' : 'estimated rides'})</p>
+            `;
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'it' ? 'en' : 'it';
+            document.documentElement.lang = currentLang;
+            document.getElementById('langBtn').textContent =
+                currentLang === 'it' ? '🌐 Switch to English' : '🌐 Passa all\'Italiano';
+
+            document.querySelectorAll('[data-it][data-en]').forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            calculateBestTicket();
+            updateRouteView();
+        }
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('scrollTopBtn').classList.toggle('visible', window.scrollY > 280);
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        calculateBestTicket();
+        updateRouteView();
+    </script>
+</body>
+</html>
